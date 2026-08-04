@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Book - Book Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #0f172a; color: #e2e8f0; }
+    .card { background: #1e293b; color: #e2e8f0; }
+    .form-control { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+    .form-control:focus { background: #0f172a; color: #e2e8f0; }
+    .navbar { background: #111827 !important; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark mb-4">
+    <div class="container">
+      <a href="{{ url_for('home') }}" class="navbar-brand mb-0 h1 text-decoration-none">📚 Book Tracker</a>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width: 560px;">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'danger' if category == 'error' else category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="card p-4">
+      <h4 class="mb-3">Edit Book</h4>
+      <form method="post" action="{{ url_for('edit_book', book_id=book.id) }}">
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input type="text" name="title" class="form-control" required value="{{ book.title }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Author</label>
+          <input type="text" name="author" class="form-control" required value="{{ book.author }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Price (₹)</label>
+          <input type="number" step="0.01" min="0" name="price" class="form-control" value="{{ book.price }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <input type="text" name="category" class="form-control" value="{{ book.category }}">
+        </div>
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-warning">Save Changes</button>
+          <a href="{{ url_for('home') }}" class="btn btn-outline-light">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
